@@ -1,3 +1,16 @@
+rpiboot (20261120~090558) trixie; urgency=medium
+
+  [ Tim Gover ]
+  * firmware: Update to 2026-11-16 (2712) and 2026-11-17 (2711)
+  * bootfiles.bin: Update to the 2026-11-17 release
+  * debian: Update the rpi-eeprom version
+  * apt: update rpi-eeprom dependency
+
+  [ Bernhard M. Wiedemann ]
+  * Makefile: honour SOURCE_DATE_EPOCH for BUILD_DATE
+
+ -- Tim Gover <tim.gover@raspberrypi.com>  Tue, 24 Nov 2026 11:55:41 +0000
+
 rpiboot (20261103~150646) trixie; urgency=medium
 
   * secure-boot-msd: Remove deprecated msd implemenation
