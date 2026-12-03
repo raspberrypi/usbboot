@@ -1,3 +1,15 @@
+rpiboot (20261202~080006) trixie; urgency=medium
+
+  * firmware: 2712: Update to 2026-11-29
+  * rpi-self-test: Add the read-only hardware self-test
+  * rpi-self-test: Update the readme for the two requests and Pi 3
+  * rpi-self-test: Download the rpi-self-test-2026-11-27 release
+  * firmware: 2712: Update to 2026-12-02
+  * firmware: Require rpi-eeprom 28.41
+  * apt: update rpi-eeprom dependency
+
+ -- Tim Gover <tim.gover@raspberrypi.com>  Thu, 03 Dec 2026 14:24:49 +0000
+
 rpiboot (20261120~090558) trixie; urgency=medium
 
   [ Tim Gover ]
