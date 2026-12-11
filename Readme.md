@@ -48,13 +48,19 @@ The `rpiboot` host software uses `libusb` to communicate with the Raspberry Pi. 
 ## Building
 
 Once compiled, `rpiboot` can either be run locally from the source directory by specifying
-the directory of the boot image e.g. `sudo ./rpiboot -d mass-storage-gadget`.
+the directory of the boot image e.g. `sudo ./rpiboot -d mass-storage-gadget64`.
 If no arguments are specified, `rpiboot` will attempt to boot the mass-storage-gadget
 from `INSTALL_PREFIX/share/rpiboot/mass-storage-gadget64`, then from
 `mass-storage-gadget64` in the current directory, and finally from
 `mass-storage-gadget64` next to the `rpiboot` executable.
 
 The Raspberry Pi OS APT package sets `INSTALL_PREFIX` to `/usr`.
+
+When testing a local checkout, pass `-d mass-storage-gadget64` explicitly. Without `-d`,
+`rpiboot` prefers the installed payload, so a stale `make install` can shadow your build, and
+rebuilding alone does not update the installed files; run `make install` to refresh them.
+`rpiboot` prints the directory it selected ("Directory not specified - trying default ...",
+"Trying local path ...", "Trying path next to executable ...") and `-v` adds per-file transfer detail.
 
 ### Linux / Cygwin / WSL
 Clone this repository on your Pi or other Linux machine.
