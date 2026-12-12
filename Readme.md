@@ -1,6 +1,6 @@
 # Raspberry Pi USB device boot - RPIBOOT
 
-This repository contains the Raspberry Pi USB device boot software known as `rpiboot`. The `rpiboot` tool provides a file server for loading software into memory on a Raspberry Pi for provisioning. By default, it boots the device with firmware that makes it appear to the host as a USB mass-storage device. The host operating system then treats it as a standard USB drive, allowing the filesystem to be accessed. An operating system image can be written to the device using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+This repository contains the Raspberry Pi USB device boot software known as `rpiboot`. The `rpiboot` tool provides a file server for loading software into memory on a Raspberry Pi for provisioning. By default, it boots the device with firmware that makes it appear to the host as a USB mass-storage device. The host operating system then treats it as a standard USB drive, allowing the filesystem to be accessed. [Raspberry Pi Imager](https://www.raspberrypi.com/software/) is the recommended way to write an operating system image to the device, see [Writing an OS image](#writing-an-os-image).
 
 On Compute Module 4 and newer devices, `rpiboot` is also used to update the bootloader SPI flash EEPROM.
 
@@ -215,6 +215,24 @@ sudo rpiboot -d mass-storage-gadget
 Launch the legacy MSD firmware
 ```bash
 sudo rpiboot -d msd
+```
+
+### Writing an OS image
+Once the device appears on the host as a USB drive, the recommended way to write an OS image is
+[Raspberry Pi Imager](https://www.raspberrypi.com/software/), either from the GUI or from the command line.
+Imager verifies the image after writing and flushes the drive before it reports success.
+```bash
+sudo rpi-imager --cli os-image.img.xz /dev/sdX
+```
+
+Scripts which write the image with a raw `dd` command are often unsafe and can lose data. `dd` does not verify
+what it wrote and, unless it is told to, does not flush the drive. The end of the image may still be in the
+memory of the Raspberry Pi when `dd` exits and is lost if the power is removed straight away. The
+mass-storage-gadget exports the drives as non-removable, so they cannot be ejected to flush them.
+
+If `dd` has to be used, add `conv=fsync` so that the data is flushed to the drive before `dd` exits.
+```bash
+sudo dd if=os-image.img of=/dev/sdX bs=1M conv=fsync status=progress
 ```
 
 <a name="extensions"></a>
